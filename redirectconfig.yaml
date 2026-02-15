@@ -1,0 +1,5 @@
+# Separate config for redirect policy (map from host to target URL).
+# Loaded into RedirectConfig in main config struct. Enables externalizing hardcoded.
+redirects:
+  old.example.com: https://new.example.com
+  redirect.test: https://target.test

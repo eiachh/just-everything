@@ -1,0 +1,26 @@
+# Main serverconfig.yaml for proxy (server + transport settings).
+# --debug CLI flag overrides Server.Debug for logging (timeouts/keepalives/reuse).
+# Separate redirectconfig.yaml/blockconfig.yaml loaded for policies.
+server:
+  # Listen address + debug flag (CLI overrides this).
+  listen: :8080
+  debug: false
+  # Timeouts for incoming client connections to proxy (prevents hangs)
+  read_timeout: 30s
+  write_timeout: 30s
+  # Idle timeout for keep-alive connections to proxy
+  idle_timeout: 120s
+
+# Transport settings for outbound (HTTP client + HTTPS tunnels).
+# Enables keep-alives/reuse + timeouts.
+transport:
+  # Dial timeout for new conns (to target server)
+  dial_timeout: 10s
+  # Keep-alive for TCP conns (enables reuse)
+  keep_alive: 30s
+  # Max idle conns in pool for reuse (http.Client transport)
+  max_idle_conns: 100
+  # Idle conn timeout (close unused)
+  idle_conn_timeout: 90s
+  # Max conns per host (for reuse control)
+  max_idle_conns_per_host: 10

@@ -1,0 +1,6 @@
+# Separate config for block policy (list of blocked hosts/substrings).
+# Loaded into BlockConfig in main config struct. Enables externalizing hardcoded.
+blocks:
+  - bad.example.com
+  - malware.test
+  - blocked.site
